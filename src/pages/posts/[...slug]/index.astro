@@ -16,6 +16,7 @@ import BackToTopButton from "./_components/BackToTopButton.astro";
 import AdjacentPostNav from "./_components/AdjacentPostNav.astro";
 import PostToc from "./_components/PostToc.astro";
 import PostEnd from "@/custom/PostEnd.astro";
+import ViewCount from "@/custom/ViewCount.astro";
 import config from "@/config";
 
 export async function getStaticPaths() {
@@ -124,8 +125,9 @@ const ogImage = ogImageUrl
       {title}
     </h1>
 
-    <div class="my-2 flex items-center gap-2">
+    <div class="my-2 flex flex-wrap items-center gap-2">
       <Datetime {pubDatetime} {modDatetime} {timezone} size="lg" />
+      <ViewCount postId={getPostSlug(post.id, post.filePath)} />
       <span
         aria-hidden="true"
         class:list={[

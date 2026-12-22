@@ -1,0 +1,16 @@
+{
+  "name": "blog-views-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 8787",
+    "deploy": "cf deploy",
+    "test": "node --test test/*.test.js",
+    "types": "cf workers types"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.2.3",
+    "cf": "1.3.0",
+    "vite": "8.4.5"
+  }
+}

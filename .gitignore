@@ -31,3 +31,7 @@ public/pagefind
 
 # docker compose
 compose.override.yaml
+
+# Cloudflare Worker build output and local metadata
+workers/views/.cloudflare/
+workers/views/dist/

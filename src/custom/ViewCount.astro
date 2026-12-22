@@ -1,0 +1,81 @@
+---
+interface Props {
+  postId: string;
+}
+
+const { postId } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_VIEW_COUNT_API;
+const locale = Astro.currentLocale ?? "zh-CN";
+const label = locale.startsWith("zh") ? "次阅读" : "views";
+---
+
+{
+  endpoint && (
+    <span
+      class="ui-meta inline-flex items-center gap-1.5 lining-nums tabular-nums"
+      data-post-views={postId}
+      data-endpoint={endpoint}
+      data-pagefind-ignore
+      hidden
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="size-4.5 shrink-0"
+        aria-hidden="true"
+      >
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>
+      <span>
+        <span data-view-value /> {label}
+      </span>
+    </span>
+  )
+}
+
+<style>
+  [data-post-views][hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  async function recordView() {
+    const counter = document.querySelector<HTMLElement>("[data-post-views]");
+    if (!counter || counter.dataset.requested) return;
+    counter.dataset.requested = "true";
+
+    try {
+      const url = new URL(counter.dataset.endpoint!);
+      url.searchParams.set("post", counter.dataset.postViews!);
+      const response = await fetch(url, {
+        method: "POST",
+        credentials: "omit",
+        keepalive: true,
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!response.ok) return;
+
+      const { views } = await response.json();
+      if (!Number.isSafeInteger(views) || views < 0 || !counter.isConnected)
+        return;
+
+      const value = counter.querySelector("[data-view-value]");
+      if (value)
+        value.textContent = new Intl.NumberFormat(
+          document.documentElement.lang
+        ).format(views);
+      counter.hidden = false;
+    } catch {
+      // The article is fully usable if the counter is unavailable.
+    }
+  }
+
+  document.addEventListener("astro:page-load", recordView);
+</script>

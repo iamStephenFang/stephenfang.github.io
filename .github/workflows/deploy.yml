@@ -23,6 +23,7 @@ jobs:
         uses: withastro/action@v3
         env:
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          PUBLIC_VIEW_COUNT_API: https://stephenfang-blog-views.stephenfang.workers.dev/views
         with:
           path: . # The root location of your Astro project inside the repository. (optional)
           node-version: 24 # The specific version of Node that should be used to build your site. Defaults to 20. (optional)
