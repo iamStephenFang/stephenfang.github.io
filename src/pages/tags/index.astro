@@ -7,7 +7,7 @@ import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
 import Tag from "@/components/Tag.astro";
 import { getUniqueTags } from "@/utils/getUniqueTags";
-import { useTranslations } from "@/i18n";
+import { tplStr, useTranslations } from "@/i18n";
 import config from "@/config";
 
 const posts = await getCollection("posts", ({ data }) => !data.draft);
@@ -15,6 +15,27 @@ const tags = getUniqueTags(posts);
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
+
+// Tags with at least this many posts get their own section, so the page opens
+// with what the blog is mostly about instead of a flat wall of links.
+const FREQUENT_TAG_MIN_POSTS = 4;
+
+const collator = new Intl.Collator(locale, { numeric: true });
+const sortedTags = [...tags].sort(
+  (a, b) => b.count - a.count || collator.compare(a.tagName, b.tagName)
+);
+const frequentTags = sortedTags.filter(
+  ({ count }) => count >= FREQUENT_TAG_MIN_POSTS
+);
+const moreTags = sortedTags.filter(
+  ({ count }) => count < FREQUENT_TAG_MIN_POSTS
+);
+
+const tagSize = (count: number): "md" | "lg" | "xl" => {
+  if (count >= 10) return "xl";
+  if (count >= 5) return "lg";
+  return "md";
+};
 ---
 
 <Layout title={`${t.pages.tagsTitle} | ${config.site.title}`}>
@@ -22,10 +43,57 @@ const t = useTranslations(locale);
 
   <Breadcrumb />
 
-  <Main pageTitle={t.pages.tagsTitle} pageDesc={t.pages.tagsDesc}>
-    <ul class="flex flex-wrap gap-6">
-      {tags.map(({ tag, tagName }) => <Tag {tag} {tagName} />)}
-    </ul>
+  <Main
+    pageTitle={t.pages.tagsTitle}
+    pageDesc={tplStr(t.pages.tagsDesc, {
+      tags: tags.length,
+      posts: posts.length,
+    })}
+  >
+    {
+      frequentTags.length > 0 && (
+        <section aria-labelledby="frequent-tags">
+          <h2
+            id="frequent-tags"
+            class="flex items-baseline gap-1.5 text-xl font-semibold"
+          >
+            {t.pages.tagsFrequent}
+            <sup class="text-muted-foreground text-sm font-normal">
+              {frequentTags.length}
+            </sup>
+          </h2>
+          <ul class="mt-5 flex flex-wrap items-center gap-x-7 gap-y-4">
+            {frequentTags.map(({ tag, tagName, count }) => (
+              <Tag {tag} {tagName} {count} size={tagSize(count)} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      moreTags.length > 0 && (
+        <section
+          aria-labelledby="more-tags"
+          class:list={[{ "mt-12": frequentTags.length > 0 }]}
+        >
+          <h2
+            id="more-tags"
+            class="flex items-baseline gap-1.5 text-xl font-semibold"
+          >
+            {t.pages.tagsMore}
+            <sup class="text-muted-foreground text-sm font-normal">
+              {moreTags.length}
+            </sup>
+          </h2>
+          <ul class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+            {moreTags.map(({ tag, tagName, count }) => (
+              <Tag {tag} {tagName} {count} size="sm" />
+            ))}
+          </ul>
+        </section>
+      )
+    }
   </Main>
 
   <Footer />

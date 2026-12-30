@@ -44,7 +44,11 @@ export default {
     tagDesc: "All the articles with the tag",
 
     tagsTitle: "Tags",
-    tagsDesc: "All the tags used in posts.",
+    tagsDesc:
+      "All the tags used in posts, ordered by the number of posts. {{tags}} tags across {{posts}} posts.",
+    tagAriaLabel: "{{tag}}, {{count}} posts",
+    tagsFrequent: "Frequent topics",
+    tagsMore: "More topics",
 
     postsTitle: "Posts",
     postsDesc: "All the articles I've posted.",

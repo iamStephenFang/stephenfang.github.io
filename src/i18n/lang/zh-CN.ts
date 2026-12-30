@@ -44,7 +44,11 @@ export default {
     tagDesc: "所有包含该标签的文章",
 
     tagsTitle: "标签",
-    tagsDesc: "文章中使用过的所有标签。",
+    tagsDesc:
+      "文章中使用过的所有标签，按文章数量从多到少排列。共 {{tags}} 个标签，{{posts}} 篇文章。",
+    tagAriaLabel: "{{tag}}，{{count}} 篇文章",
+    tagsFrequent: "常写的话题",
+    tagsMore: "其他话题",
 
     postsTitle: "文章",
     postsDesc: "我发布过的所有文章。",

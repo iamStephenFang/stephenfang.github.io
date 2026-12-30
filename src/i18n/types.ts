@@ -44,6 +44,9 @@ export interface UIStrings {
 
     tagsTitle: string;
     tagsDesc: string;
+    tagAriaLabel: string;
+    tagsFrequent: string;
+    tagsMore: string;
 
     postsTitle: string;
     postsDesc: string;
