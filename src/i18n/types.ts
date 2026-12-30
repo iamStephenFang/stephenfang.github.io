@@ -2,6 +2,7 @@ export interface UIStrings {
   nav: {
     home: string;
     posts: string;
+    projects: string;
     tags: string;
     gallery: string;
     about: string;
@@ -50,6 +51,13 @@ export interface UIStrings {
 
     postsTitle: string;
     postsDesc: string;
+
+    projectsTitle: string;
+    projectsDesc: string;
+    projectsActive: string;
+    projectsHomepage: string;
+    projectsStars: string;
+    projectsAll: string;
 
     archivesTitle: string;
     archivesDesc: string;

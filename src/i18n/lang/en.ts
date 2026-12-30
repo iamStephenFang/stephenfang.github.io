@@ -4,6 +4,7 @@ export default {
   nav: {
     home: "Home",
     posts: "Posts",
+    projects: "Projects",
     tags: "Tags",
     gallery: "Gallery",
     about: "About",
@@ -52,6 +53,13 @@ export default {
 
     postsTitle: "Posts",
     postsDesc: "All the articles I've posted.",
+
+    projectsTitle: "Projects",
+    projectsDesc: "Some open-source projects and small works I've built.",
+    projectsActive: "Active",
+    projectsHomepage: "Homepage",
+    projectsStars: "{{count}} GitHub stars",
+    projectsAll: "View all projects on GitHub",
 
     archivesTitle: "Archives",
     archivesDesc: "All the articles I've archived.",
