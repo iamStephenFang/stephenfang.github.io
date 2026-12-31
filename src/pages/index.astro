@@ -11,7 +11,7 @@ import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { slugifyAll, slugifyStr } from "@/utils/slugify";
-import { columns } from "@/data/columns";
+import { columnTags } from "@/data/columns";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
@@ -24,9 +24,9 @@ const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
 const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
-const columnTags = new Set(columns.map(column => slugifyStr(column.tag)));
+const columnTagSlugs = new Set(columnTags.map(slugifyStr));
 const columnPosts = sortedPosts.filter(({ data }) =>
-  slugifyAll(data.tags).some(tag => columnTags.has(tag))
+  slugifyAll(data.tags).some(tag => columnTagSlugs.has(tag))
 );
 const homePath = getRelativeLocaleUrl(locale, "");
 ---
