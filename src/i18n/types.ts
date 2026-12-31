@@ -33,7 +33,6 @@ export interface UIStrings {
     featured: string;
     columns: string;
     columnPostCount: string;
-    columnViewAll: string;
     recentPosts: string;
     allPosts: string;
   };

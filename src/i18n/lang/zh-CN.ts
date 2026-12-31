@@ -34,7 +34,6 @@ export default {
     featured: "精选文章",
     columns: "专栏",
     columnPostCount: "{{count}} 篇文章",
-    columnViewAll: "查看全部 {{count}} 篇",
     recentPosts: "近期文章",
     allPosts: "全部文章",
   },
