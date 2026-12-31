@@ -32,6 +32,9 @@ export default {
   home: {
     socialLinks: "Social Links",
     featured: "Featured",
+    columns: "Series",
+    columnPostCount: "{{count}} posts",
+    columnViewAll: "View all {{count}} posts",
     recentPosts: "Recent Posts",
     allPosts: "All Posts",
   },

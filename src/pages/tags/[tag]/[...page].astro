@@ -10,7 +10,8 @@ import Footer from "@/components/Footer.astro";
 import Pagination from "@/components/Pagination.astro";
 import { getUniqueTags } from "@/utils/getUniqueTags";
 import { getSortedPosts } from "@/utils/getSortedPosts";
-import { slugifyAll } from "@/utils/slugify";
+import { slugifyAll, slugifyStr } from "@/utils/slugify";
+import { columns } from "@/data/columns";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
@@ -25,27 +26,32 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
 
     return paginate(tagPosts, {
       params: { tag },
-      props: { tagName },
+      props: { tag, tagName },
       pageSize: config.posts.perPage,
     });
   });
 }
 
-const { page, tagName } = Astro.props;
+const { page, tag, tagName } = Astro.props;
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
+
+const column = columns.find(column => slugifyStr(column.tag) === tag);
+const pageTitle = column
+  ? `${t.home.columns}: ${tagName}`
+  : `${t.pages.tagTitle}: ${tagName}`;
+const pageDesc = column
+  ? column.description
+  : `${t.pages.tagDesc} "${tagName}".`;
 ---
 
-<Layout title={`${t.pages.tagTitle}: ${tagName} | ${config.site.title}`}>
+<Layout title={`${pageTitle} | ${config.site.title}`}>
   <Header />
 
   <Breadcrumb />
 
-  <Main
-    pageTitle={`${t.pages.tagTitle}: ${tagName}`}
-    pageDesc={`${t.pages.tagDesc} "${tagName}".`}
-  >
+  <Main pageTitle={pageTitle} pageDesc={pageDesc}>
     <ul>
       {page.data.map(data => <Card {...data} />)}
     </ul>
