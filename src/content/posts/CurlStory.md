@@ -11,7 +11,6 @@ tags:
   - AI
   - 代码背后
 copyright: true
-featured: true
 ogImage: https://image.stephenfang.me/Curl/cover.png
 description: 从 1996 年 IRC 聊天机器人为了查询汇率而找来的一百多行代码，到如今约 300 亿个软件安装实例包含 libcurl，这篇文章沿着 Daniel Stenberg 的回忆、早期源码和发布记录，梳理 curl 与 libcurl 如何一步步成为互联网基础设施，也谈到 AI 时代的漏洞报告危机和用 Rust 重写的争论。
 ---

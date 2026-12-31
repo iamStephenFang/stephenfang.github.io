@@ -190,13 +190,13 @@ Windows Vista 上市时，XP 用户对Office 2003、Photoshop 7、AutoCAD 2004�
 
 | 功能               | Vista (NT 6.0) | Windows 7 (NT 6.1) |
 | :----------------- | :------------- | :----------------- |
-| Aero Glass         | ✅             | ✅                 |
-| DWM 桌面窗口管理器 | ✅             | ✅                 |
+| Aero Glass         | ✅              | ✅                  |
+| DWM 桌面窗口管理器 | ✅              | ✅                  |
 | UAC                | 激进           | 四档调节，默认弱化 |
 | DirectX            | 10             | 11                 |
-| SuperFetch         | ✅             | ✅                 |
-| ReadyBoost         | ✅             | ✅                 |
-| 驱动签名强制       | ✅             | 兼容性调整         |
+| SuperFetch         | ✅              | ✅                  |
+| ReadyBoost         | ✅              | ✅                  |
+| 驱动签名强制       | ✅              | 兼容性调整         |
 
 在我看来，Windows 7 真正做对的，是等来了正确的硬件环境和驱动生态：
 
