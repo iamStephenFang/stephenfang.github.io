@@ -32,7 +32,6 @@ export interface UIStrings {
     socialLinks: string;
     featured: string;
     columns: string;
-    columnPostCount: string;
     recentPosts: string;
     allPosts: string;
   };

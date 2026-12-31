@@ -33,7 +33,6 @@ export default {
     socialLinks: "Social Links",
     featured: "Featured",
     columns: "Series",
-    columnPostCount: "{{count}} posts",
     recentPosts: "Recent Posts",
     allPosts: "All Posts",
   },

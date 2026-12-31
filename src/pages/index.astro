@@ -8,7 +8,6 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Socials from "@/components/Socials.astro";
 import Card from "@/components/Card.astro";
-import ColumnCard from "@/components/ColumnCard.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { slugifyAll, slugifyStr } from "@/utils/slugify";
@@ -25,15 +24,10 @@ const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
 const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
-const columnGroups = columns
-  .map(column => {
-    const tag = slugifyStr(column.tag);
-    const columnPosts = sortedPosts.filter(({ data }) =>
-      slugifyAll(data.tags).includes(tag)
-    );
-    return { column, tag, posts: columnPosts };
-  })
-  .filter(({ posts }) => posts.length > 0);
+const columnTags = new Set(columns.map(column => slugifyStr(column.tag)));
+const columnPosts = sortedPosts.filter(({ data }) =>
+  slugifyAll(data.tags).some(tag => columnTags.has(tag))
+);
 const homePath = getRelativeLocaleUrl(locale, "");
 ---
 
@@ -104,7 +98,7 @@ const homePath = getRelativeLocaleUrl(locale, "");
             "pt-12 pb-6",
             {
               "border-border border-b":
-                columnGroups.length > 0 || recentPosts.length > 0,
+                columnPosts.length > 0 || recentPosts.length > 0,
             },
           ]}
         >
@@ -119,7 +113,7 @@ const homePath = getRelativeLocaleUrl(locale, "");
     }
 
     {
-      columnGroups.length > 0 && (
+      columnPosts.length > 0 && (
         <section
           id="columns"
           class:list={[
@@ -129,8 +123,8 @@ const homePath = getRelativeLocaleUrl(locale, "");
         >
           <h2 class="text-2xl font-semibold">{t.home.columns}</h2>
           <ul>
-            {columnGroups.map(group => (
-              <ColumnCard {...group} />
+            {columnPosts.map(data => (
+              <Card variant="h3" {...data} />
             ))}
           </ul>
         </section>
